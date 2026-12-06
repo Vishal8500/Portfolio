@@ -1,15 +1,36 @@
-# M Vishal · Engineering Portfolio
+# M Vishal · Portfolio
 
-A React, TypeScript and Vite portfolio with Tailwind CSS, Framer Motion, and six routed engineering case studies.
+A weekend project built with OpenAI Codex. I wanted one place to share my work, experience, and resume, with a homepage that felt like my own.
+
+**[Explore the live portfolio](https://vishal8500.github.io/Portfolio/)** · [Download my resume](Resume/M%20Vishal%20-%20Resume%20%281pg%29%20-Final.docx) · [Connect on LinkedIn](https://www.linkedin.com/in/vishal-mahender-2b2448278/)
+
+[![Desktop portfolio showing the gold wireframe scan over the hero portrait](docs/portfolio-desktop.webp)](https://vishal8500.github.io/Portfolio/)
+
+<details>
+  <summary>See the iPhone-sized layout</summary>
+
+  <img src="docs/portfolio-iphone.webp" alt="Mobile portfolio showing the headline, resume button, and portrait" width="330">
+</details>
+
+## What you can explore
+
+- **Interactive portrait.** Hover over the desktop hero to reveal a gold wireframe traced from my photo. Touch devices and reduced-motion settings use the still portrait.
+- **Project case studies.** Seven projects with architecture diagrams, benchmark results where available, and links to their repositories.
+- **Experience and resume.** Expand experience highlights or download my one-page Word resume directly from the site.
+- **Live footer count.** A shared page-view total updates on refresh and checks for new views every 15 seconds while the page is visible.
+
+Built with **React, TypeScript, Vite, Tailwind CSS, Framer Motion, and React Router**. Hosted on GitHub Pages.
 
 ## Run locally
 
-Use Node.js 24 LTS with npm.
+Use Node.js 24 LTS.
 
 ```sh
 npm ci
 npm run dev
 ```
+
+Open the `/Portfolio/` URL printed by Vite. To check the source and preview the production build, run:
 
 ```sh
 npm run lint
@@ -18,29 +39,29 @@ npm run build
 npm run preview
 ```
 
-Open the `/Portfolio/` path shown by Vite.
+## Maintain the portfolio
 
-## Deploy on GitHub Pages
+| To update | Edit |
+| --- | --- |
+| Profile, experience, skills, education, and recognition | [`src/data.ts`](src/data.ts). Set `VITE_SHOW_PHONE=true` to display the configured number. |
+| Projects, results, and repository links | [`src/projects.ts`](src/projects.ts). Each slug defines its case-study route. |
+| Project architecture illustrations | [`src/ProjectArchitecture.tsx`](src/ProjectArchitecture.tsx) |
+| Portrait and scan overlay | [`public/images/`](public/images/). Keep matching crops for the JPEG and both WebP variants. Rebuild the wireframe if the crop or photo changes. |
+| Resume download | Replace the [Word document](Resume/M%20Vishal%20-%20Resume%20%281pg%29%20-Final.docx). If the filename changes, update the import and download filename in [`src/Home.tsx`](src/Home.tsx). |
+| Publication link | Set `VITE_PUBLICATION_URL` to override the Frontiers article link. |
 
-1. Create the public repository [Vishal8500/Portfolio](https://github.com/Vishal8500/Portfolio) if it does not already exist.
-2. Put the contents of this portfolio directory at the repository root, including `.github/workflows/deploy.yml` and `package-lock.json`.
-3. In the repository, open **Settings > Pages** and set **Source** to **GitHub Actions**.
-4. Push to `main` and open the **Actions** tab to check the deployment. The workflow runs `npm ci`, lints and builds the app, and publishes `dist` to [vishal8500.github.io/Portfolio/](https://vishal8500.github.io/Portfolio/).
+## Deployment
 
-Vite uses `/Portfolio/` as the base for this project site. Case-study links use hash routes such as `/Portfolio/#/projects/histoai`, so direct visits and refreshes work with the same static index file. This setup uses GitHub Pages for a public repository and needs no backend or database.
+The [GitHub Actions workflow](.github/workflows/deploy.yml) installs dependencies, runs lint and the production build, and publishes `dist` on pushes to `main`. It also supports manual runs from the Actions tab. In repository settings, **Pages → Source** must be set to **GitHub Actions**.
 
-## Update the content
+The GitHub Pages base path is `/Portfolio/`. Hash routes such as `/Portfolio/#/projects/histoai` support direct links and browser refreshes on static hosting. The live footer uses [Count API](https://countapi.mileshilliard.com/) for the shared total.
 
-- Update biographical details, experience, skills and recognition in `src/data.ts`. Set `VITE_SHOW_PHONE=true` to display the configured number.
-- Edit `src/projects.ts` to update descriptions, metrics, stacks and conceptual architecture flows. Each unique slug defines a case-study route. Add a `repository` field only after verifying its URL.
-- Replace `public/images/profile.jpg` and export matching 480 px and 960 px versions as `profile-480.webp` and `profile-960.webp` in the same folder. Use the same crop in all versions and update image alt text in `src/Home.tsx` if the scene changes.
-- Replace `Resume/M Vishal - Resume (1pg) -Final.docx` to update the one-page download. If the filename changes, update the import and download filename in `src/Home.tsx`. The hero and Resume card share the same asset.
-- Set `VITE_PUBLICATION_URL` to override the verified Frontiers article link.
+<details>
+  <summary>Optional EmailJS setup</summary>
 
-## Contact form
+  1. Add Gmail under EmailJS **Email Services** and authorize the sending account.
+  2. Set the contact template's recipient to `vishalmahender8@gmail.com` and use the service's default sender address. Use `{{from_name}}` for the sender name, `{{reply_to}}` for Reply-To, `{{subject}}` for the subject, and `{{message}}` in the body.
+  3. Configure `VITE_EMAILJS_SERVICE_ID`, `VITE_EMAILJS_TEMPLATE_ID`, and `VITE_EMAILJS_PUBLIC_KEY` in `.env.local` and in GitHub Actions repository **Variables**. Restrict the allowed origins in EmailJS. Vite exposes these settings to the browser, so use only the public key.
 
-1. In EmailJS, add Gmail under Email Services and authorize the sending account with Google's sign-in flow.
-2. Create a contact template. Set **To Email** to `vishalmahender8@gmail.com`, **From Email** to the service default, **From Name** to `{{from_name}}`, **Reply-To** to `{{reply_to}}`, and **Subject** to `{{subject}}`. Include `{{message}}` in the body. Keep the recipient fixed in the template.
-3. Set `VITE_EMAILJS_SERVICE_ID`, `VITE_EMAILJS_TEMPLATE_ID`, and `VITE_EMAILJS_PUBLIC_KEY` in `.env.local` for local development and as GitHub Actions repository **Variables** for deployments. Restrict the deployed origins in EmailJS and rebuild the site. Use only the public key in Vite variables.
-
-The form validates required fields and uses a honeypot and client throttling for EmailJS submissions. Until all three EmailJS settings are provided, it opens a prefilled draft in the visitor's email app. The visitor sends the draft from their own email account.
+  The form falls back to a prefilled email draft until all three settings are available.
+</details>
