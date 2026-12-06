@@ -6,6 +6,7 @@ import { ArrowUp, ArrowUpRight, Menu, X } from 'lucide-react';
 import { Home } from './Home';
 import { Socials } from './ui';
 import { profile } from './data';
+import { ViewCount } from './ViewCount';
 import '@fontsource-variable/space-grotesk';
 import '@fontsource-variable/inter';
 import '@fontsource/jetbrains-mono/400.css';
@@ -86,7 +87,7 @@ function Layout() {
         <div><Link className="brand" to="/#home">MV<span>.</span></Link><p>{profile.name} · {profile.title}</p></div>
         <Socials/>
         <button className="back-top" type="button" onClick={() => window.scrollTo({ top: 0, behavior: reduced ? 'instant' : 'smooth' })}><ArrowUp size={16}/> Back to top</button>
-        <small>© {new Date().getFullYear()} {profile.name}</small>
+        <small className="footer-meta"><span>© {new Date().getFullYear()} {profile.name}</span><ViewCount/></small>
         <small>Designed with precision. Built with purpose.</small>
       </div>
     </footer>

@@ -196,6 +196,9 @@ h1, h2, h3 { font-family: var(--display); font-weight: 650; }
 .contact-top { margin-top: 18px; }
 .footer { border-top: 1px solid #9c753e75; padding: 28px 0; }
 .footer-grid { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 12px 20px; color: var(--muted); }
+.footer-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; }
+.footer-views { display: inline-flex; align-items: center; gap: 6px; font-variant-numeric: tabular-nums; }
+.footer-views svg, .footer-views strong { color: var(--gold-light); }
 .footer p { font-size: 12px; margin-top: 4px; }
 .footer small { font-size: 11px; }
 .footer small:last-child { grid-column: 2 / -1; text-align: right; }
