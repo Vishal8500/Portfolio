@@ -12,7 +12,7 @@ import '@fontsource/jetbrains-mono/400.css';
 import './style.css';
 
 const CaseStudy = lazy(() => import('./CaseStudy'));
-const nav = [['Home', 'home'], ['About', 'about'], ['Experience', 'experience'], ['Projects', 'projects'], ['Skills', 'skills'], ['Contact', 'contact']];
+const nav = [['Home', 'home'], ['About', 'about'], ['Experience', 'experience'], ['Skills', 'skills'], ['Projects', 'projects'], ['Contact', 'contact']];
 
 function Layout() {
   const location = useLocation();

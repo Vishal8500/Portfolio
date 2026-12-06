@@ -5,6 +5,7 @@ import { ArrowDown, ArrowRight, ArrowUpRight, Award, BookOpen, Braces, Download,
 import { achievements, certifications, education, experience, profile, research, schooling, skills } from './data';
 import { projects } from './projects';
 import resumeUrl from '../Resume/M Vishal - Resume (1pg) -Final.docx?url&no-inline';
+import { InteractivePortrait } from './InteractivePortrait';
 import { ProjectArchitecture } from './ProjectArchitecture';
 import { assetUrl, External, Github, Linkedin, PageMeta, Section, Socials, Tags } from './ui';
 import { ContactForm } from './contact';
@@ -34,28 +35,7 @@ function Hero() {
         </div>
         <Socials/>
       </motion.div>
-      <div className="portrait-area">
-        <div className="portrait-grid" aria-hidden/>
-        <div className="portrait-outline" aria-hidden/>
-        <div className="portrait-frame"
-          onPointerMove={event => {
-            if (reduced || event.pointerType !== 'mouse') return;
-            const box = event.currentTarget.getBoundingClientRect();
-            event.currentTarget.style.setProperty('--portrait-x', ((event.clientX - box.left) / box.width - .5) * 7 + 'px');
-            event.currentTarget.style.setProperty('--portrait-y', ((event.clientY - box.top) / box.height - .5) * 7 + 'px');
-          }}
-          onPointerLeave={event => {
-            event.currentTarget.style.removeProperty('--portrait-x');
-            event.currentTarget.style.removeProperty('--portrait-y');
-          }}>
-          <picture><source type="image/webp" srcSet={assetUrl("/images/profile-480.webp") + " 480w, " + assetUrl("/images/profile-960.webp") + " 960w"} sizes="(max-width: 700px) 88vw, 450px"/>
-          <img src={assetUrl("/images/profile.jpg")} alt="M Vishal in a black suit, photographed in profile" fetchPriority="high" width="960" height="1350"/></picture>
-          <span className="corner corner-tl"/><span className="corner corner-tr"/><span className="corner corner-bl"/><span className="corner corner-br"/>
-          <span className="portrait-caption"><span/> M VISHAL <span className="caption-line"/> INDIA</span>
-        </div>
-        <span className="portrait-index" aria-hidden>FIG. 01 <span/> PERSONAL PORTRAIT</span>
-        <span className="cross cross-top" aria-hidden>+</span><span className="cross cross-bottom" aria-hidden>+</span>
-      </div>
+      <InteractivePortrait/>
     </div>
     <div className="container hero-bottom"><Link to="/#about"><ArrowDown size={13}/> Scroll to discover</Link><span>AI SYSTEMS <i/> SOFTWARE ENGINEERING</span></div>
   </section>;

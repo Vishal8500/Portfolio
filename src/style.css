@@ -67,9 +67,26 @@ h1, h2, h3 { font-family: var(--display); font-weight: 650; }
 .portrait-area { position: relative; width: min(100%, 492px); justify-self: center; padding: 16px 20px 37px 1px; }
 .portrait-grid { position: absolute; inset: 7% -8% 8% -9%; z-index: -1; background-image: radial-gradient(#bd8d5363 1px, transparent 1px); background-size: 17px 17px; mask-image: radial-gradient(ellipse, #000, transparent 73%); }
 .portrait-outline { position: absolute; inset: 1px 3px 52px 16px; border: 1px solid #a1724469; z-index: -1; }
-.portrait-frame { --portrait-x: 0px; --portrait-y: 0px; height: clamp(408px, 42vw, 594px); position: relative; border: 1px solid #cfad667b; background: #1f1918; box-shadow: 0 20px 70px #0009; isolation: isolate; }
+.portrait-frame { height: clamp(408px, 42vw, 594px); position: relative; border: 1px solid #cfad667b; background: #1f1918; box-shadow: 0 20px 70px #0009; isolation: isolate; }
 .portrait-frame picture { position: absolute; inset: 0; overflow: hidden; }
-.portrait-frame img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 39%; transform: translate(var(--portrait-x), var(--portrait-y)) scale(1.035); transition: transform .22s ease-out; }
+.portrait-frame img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 39%; transform: scale(1.035); }
+/* Keep the photo and mesh on the same plane so their crops stay registered. */
+.portrait-hitbox { perspective: 1050px; --scan-mesh-core: clamp(52px, 6vw, 85px); --scan-inner: clamp(86px, 9vw, 120px); --scan-outer: clamp(132px, 13vw, 179px); }
+.portrait-base { filter: grayscale(1); }
+.portrait-ambient { position: absolute; inset: -9%; pointer-events: none; mask-image: radial-gradient(ellipse, #000 36%, transparent 72%); }
+.portrait-scan, .portrait-ambient, .portrait-coordinates { opacity: 0; transition: opacity .64s cubic-bezier(.22, 1, .36, 1); }
+.portrait-area[data-scanning="true"] :is(.portrait-scan, .portrait-ambient, .portrait-coordinates) { opacity: 1; transition-duration: .3s; }
+.portrait-scan, .portrait-color, .portrait-mesh, .portrait-reflection { position: absolute; inset: 0; pointer-events: none; }
+.portrait-scan { overflow: hidden; }
+.portrait-mesh { background: #08080844; }
+.portrait-reflection { padding: 1px; mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask-composite: exclude; }
+.portrait-area[data-scanning="true"] .portrait-frame { border-color: #d4af378c; }
+.portrait-guide { position: absolute; z-index: 1; width: clamp(150px, 18vw, 220px); transform: translate(-50%, -50%); color: #f2d675; }
+.portrait-coordinates { position: absolute; z-index: 2; right: 12px; top: 12px; pointer-events: none; color: #f2d675; background: #080808a6; padding: 4px 6px; font: 9px var(--mono); }
+@media (prefers-reduced-motion: reduce), (any-hover: none) {
+  .portrait-frame, .portrait-outline { transform: none !important; }
+  .portrait-scan, .portrait-ambient, .portrait-coordinates { display: none; }
+}
 .portrait-frame::after { content: ""; position: absolute; inset: 64% 0 0; background: linear-gradient(transparent, #0b0808dc); pointer-events: none; }
 .corner { position: absolute; width: 19px; height: 19px; z-index: 1; border: solid #f4d48b; pointer-events: none; }
 .corner-tl { top: -1px; left: -1px; border-width: 1px 0 0 1px; }
@@ -260,18 +277,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 650; }
 }
 @media (pointer: coarse) { .hero-bottom a svg { animation: none; } }
 
-/* The portrait reveal runs separately from pointer parallax on the photo. */
 @media (prefers-reduced-motion: no-preference) {
-  .portrait-area { animation: portrait-enter .72s cubic-bezier(.22, 1, .36, 1) both; }
-  .portrait-outline { animation: portrait-frame-enter .95s cubic-bezier(.22, 1, .36, 1) both; }
-  .portrait-frame img { transition: transform .48s cubic-bezier(.2, .72, .3, 1); }
-  @keyframes portrait-enter {
-    from { opacity: .35; transform: translateY(16px) scale(.975); }
-  }
-  @keyframes portrait-frame-enter {
-    from { opacity: 0; transform: translate(-10px, 8px); }
-  }
-
   .accordion[open] > :not(summary) { animation: accordion-reveal .28s ease both; }
   @keyframes accordion-reveal {
     from { opacity: 0; transform: translateY(-4px); }
