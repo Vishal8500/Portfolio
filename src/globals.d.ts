@@ -1,0 +1,1 @@
+declare const __AVAILABLE_RESUMES__: string[];
