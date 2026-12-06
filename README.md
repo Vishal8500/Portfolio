@@ -34,7 +34,7 @@ Vite uses `/Portfolio/` as the base for this project site. Case-study links use 
 - Update biographical details, experience, skills and recognition in `src/data.ts`. Set `VITE_SHOW_PHONE=true` to display the configured number.
 - Edit `src/projects.ts` to update descriptions, metrics, stacks and conceptual architecture flows. Each unique slug defines a case-study route. Add a `repository` field only after verifying its URL.
 - Replace `public/images/profile.jpg` and export matching 480 px and 960 px versions as `profile-480.webp` and `profile-960.webp` in the same folder. Use the same crop in all versions and update image alt text in `src/Home.tsx` if the scene changes.
-- Add the actual PDFs as `public/resumes/M_Vishal_Resume_1_Page.pdf` and `public/resumes/M_Vishal_Resume_2_Page.pdf`. Restart the development server or redeploy after adding the files. The site displays View and Download actions for each PDF it finds at build time. Until then, visitors can request a copy by email.
+- Replace `Resume/M Vishal - Resume (1pg) -Final.docx` to update the one-page download. If the filename changes, update the import and download filename in `src/Home.tsx`. The hero and Resume card share the same asset.
 - Set `VITE_PUBLICATION_URL` to override the verified Frontiers article link.
 
 ## Contact form

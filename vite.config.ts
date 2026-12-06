@@ -1,19 +1,15 @@
-import { existsSync } from 'node:fs';
 import { defineConfig, loadEnv } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwind from '@tailwindcss/vite';
-import { resumes } from './src/data.ts';
 
 const base = '/Portfolio/';
 
 export default defineConfig(({ mode }) => {
   const site = loadEnv(mode, '.', 'VITE_').VITE_SITE_URL || 'https://vishal8500.github.io';
   const canonical = new URL(base, site).href;
-  const resumeFiles = resumes.filter(({ file }) => existsSync('public' + file)).map(({ file }) => file);
 
   return {
     base,
-    define: { __AVAILABLE_RESUMES__: JSON.stringify(resumeFiles) },
     plugins: [react(), tailwind(), {
       name: 'portfolio-seo',
       apply: 'build',

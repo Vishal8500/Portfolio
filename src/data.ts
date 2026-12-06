@@ -213,16 +213,3 @@ export const certifications = [
   "Generative AI - Microsoft & LinkedIn.",
   "Data Analysis - Microsoft & LinkedIn."
 ];
-
-export const resumes = [
-  {
-    "title": "One-Page Resume",
-    "description": "A concise overview for software development roles and general applications.",
-    "file": "/resumes/M_Vishal_Resume_1_Page.pdf"
-  },
-  {
-    "title": "Two-Page Technical Resume",
-    "description": "A deeper look at AI engineering, agent platforms and backend systems.",
-    "file": "/resumes/M_Vishal_Resume_2_Page.pdf"
-  }
-];

@@ -2,11 +2,14 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ArrowDown, ArrowRight, ArrowUpRight, Award, BookOpen, Braces, Download, FileText, GraduationCap, Mail, Phone, ScanLine } from 'lucide-react';
-import { achievements, certifications, education, experience, profile, research, resumes, schooling, skills } from './data';
+import { achievements, certifications, education, experience, profile, research, schooling, skills } from './data';
 import { projects } from './projects';
+import resumeUrl from '../Resume/M Vishal - Resume (1pg) -Final.docx?url&no-inline';
 import { ProjectArchitecture } from './ProjectArchitecture';
 import { assetUrl, External, Github, Linkedin, PageMeta, Section, Socials, Tags } from './ui';
 import { ContactForm } from './contact';
+
+const resumeFilename = 'M Vishal - Resume (1pg) -Final.docx';
 
 function Hero() {
   const [role, setRole] = useState(0);
@@ -27,7 +30,7 @@ function Hero() {
         <p className="hero-intro">{profile.intro}</p>
         <div className="actions">
           <Link to="/#projects" className="button primary">Explore My Work <ArrowUpRight size={18}/></Link>
-          <Link to="/#resume" className="button">Download Resume <Download size={16}/></Link>
+          <a href={resumeUrl} download={resumeFilename} className="button">Download Resume <Download size={16}/></a>
         </div>
         <Socials/>
       </motion.div>
@@ -101,12 +104,11 @@ function Skills() {
 
 function Resume() {
   return <Section id="resume" label="RESUME" title="Let's Take This Further." className="resume-section">
-    <p className="section-intro">Explore my professional experience, technical expertise and engineering contributions in a structured resume.</p>
-    <div className="two-col">{resumes.map(resume => <article className="panel resume-card" key={resume.file}>
-      <FileText size={24}/><h3>{resume.title}</h3><p>{resume.description}</p>
-      {__AVAILABLE_RESUMES__.includes(resume.file) ? <div className="actions"><a href={assetUrl(resume.file)} className="button" target="_blank" rel="noreferrer">View Resume <ArrowUpRight size={16}/></a><a href={assetUrl(resume.file)} className="button primary" download>Download Resume <Download size={16}/></a></div>
-        : <a className="text-link" href={`mailto:${profile.email}?subject=${encodeURIComponent('Request: ' + resume.title)}`}>Request a copy <ArrowUpRight size={16}/></a>}
-    </article>)}</div>
+    <article className="panel resume-card">
+      <FileText size={24} aria-hidden/><h3>Resume</h3>
+      <p>One-page Word document covering my experience, skills, and selected projects.</p>
+      <div className="actions"><a href={resumeUrl} download={resumeFilename} className="button primary">Download Resume <Download size={16}/></a></div>
+    </article>
   </Section>;
 }
 
