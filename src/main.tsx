@@ -94,4 +94,14 @@ function Layout() {
   </>;
 }
 
+const documentNavigation = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
+const { hash: routeHash, pathname: pagePath, search } = window.location;
+const isHomeRoute = !routeHash || routeHash === '#/' || routeHash.startsWith('#/#');
+
+if (documentNavigation?.type === 'reload' && isHomeRoute) {
+  // Discard the home section target before HashRouter reads it.
+  window.history.scrollRestoration = 'manual';
+  window.history.replaceState(window.history.state, '', pagePath + search);
+}
+
 createRoot(document.getElementById('root')!).render(<HashRouter><MotionConfig reducedMotion="user"><Layout/></MotionConfig></HashRouter>);
