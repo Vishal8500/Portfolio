@@ -34,7 +34,7 @@ export default function CaseStudy() {
         <tbody>{project.accuracy.map(([model, accuracy]) => <tr key={model}><th scope="row">{model}</th><td>{accuracy}</td></tr>)}</tbody>
       </table>
     </section>}
-    <details className="accordion" open><summary>System architecture <span aria-hidden>+</span></summary><p className="muted">Conceptual architecture</p><ProjectArchitecture slug={project.slug}/>
+    <details className="accordion"><summary>System architecture <span aria-hidden>+</span></summary><p className="muted">Conceptual architecture</p><ProjectArchitecture slug={project.slug}/>
       {project.architecture && <External href={project.architecture} className="text-link">View the original architecture diagram <ArrowUpRight size={16}/></External>}
     </details>
     {(project.repository || project.publication) && <div className="actions">

@@ -106,7 +106,7 @@ export function Home() {
       <div className="timeline">{experience.map((item, index) => <article key={item.company} className="timeline-item">
         <div className="timeline-date"><p className="eyebrow">{item.duration}</p>{item.location && <p>{item.location}</p>}</div>
         <div className="panel experience-card"><p className="eyebrow">{item.role}</p><h3>{item.company}</h3>
-        {item.contributions.map(([heading, list], category) => <details className="accordion" key={heading} open={category === 0}>
+        {item.contributions.map(([heading, list]) => <details className="accordion" key={heading}>
           <summary>{heading}<span aria-hidden>+</span></summary><ul>{list.map(text => <li key={text}>{text}</li>)}</ul></details>)}
         <Tags value={item.stack}/>{index === 0 && <div className="experience-accent" aria-hidden/>}</div>
       </article>)}</div>
